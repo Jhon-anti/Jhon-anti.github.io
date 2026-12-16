@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jhon — Web Accessibility (WCAG 2.2 AA / EAA / AODA), Playwright QA &amp; MCP Engineering</title>
+  <meta name="description" content="Remote Web Accessibility Engineer (WCAG 2.2 AA, European Accessibility Act EN 301 549, Ontario AODA, VPAT 2.5), Playwright QA Automation, and creator of A11yForge MCP." />
+  <link rel="ard" href="/.well-known/ard.json" type="application/json" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --ink: #0f172a;
+      --muted: #334155;
+      --accent: #065f46;
+      --accent-dark: #064e3b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 80px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -48px;
+      background: var(--accent-dark);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 100;
+    }
+    .skip-link:focus { top: 12px; }
+    :focus-visible {
+      outline: 3px solid #065f46;
+      outline-offset: 2px;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 4px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .nav-link {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 8px;
+    }
+    .nav-link:hover { background: #e2e8f0; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid var(--accent);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--accent-dark);
+    }
+    .btn-secondary:hover { background: #ecfdf5; }
+    main { padding: 36px 0 56px; }
+    .hero {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      background: #ecfdf5;
+      color: var(--accent-dark);
+      border: 1px solid #6ee7b7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+    }
+    h2 {
+      font-size: 1.45rem;
+      margin: 34px 0 12px;
+    }
+    h3 {
+      font-size: 1.1rem;
+      margin: 0 0 8px;
+    }
+    p { color: var(--muted); margin: 0 0 14px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .stat {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    li { margin-bottom: 6px; }
+    .price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    a.inline-link {
+      color: var(--accent-dark);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#main-content" class="brand">Jhon &middot; Web Accessibility &amp; QA Engineering</a>
+      <nav aria-label="Primary navigation">
+        <a href="#featured" class="nav-link">A11yForge MCP</a>
+        <a href="#demos" class="nav-link">Live Demos</a>
+        <a href="#pricing" class="nav-link">Services &amp; Pricing</a>
+        <a href="mailto:silvajhonpro1997@gmail.com" class="btn btn-primary">Hire / Contact Jhon</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container">
+    <section class="hero" aria-labelledby="hero-heading">
+      <span class="eyebrow">Remote Worldwide (Bolivia &middot; UTC-4 &middot; Full US Eastern Overlap)</span>
+      <h1 id="hero-heading">Web Accessibility (WCAG 2.2 AA / EAA / AODA), Playwright QA &amp; MCP Server Engineering</h1>
+      <p>
+        I build deterministic Playwright browser automation, WCAG 2.2 AA &amp; European Accessibility Act (EN 301 549) compliance audits with real HTML/CSS patches, procurement-ready VPAT 2.5 reports, and Model Context Protocol (MCP) developer tools.
+      </p>
+      <div class="actions">
+        <a href="https://jhon-anti.github.io/a11yforge/#order-builder" class="btn btn-primary">Order Audit Pack or License ($49&ndash;$129)</a>
+        <a href="https://jhon-anti.github.io/a11yforge/benchmark-2026.html" class="btn btn-secondary">Read 103-Site 2026 Benchmark</a>
+        <a href="https://github.com/Jhon-anti/a11yforge" class="btn btn-secondary">GitHub: Jhon-anti/a11yforge</a>
+      </div>
+    </section>
+
+    <section id="featured" aria-labelledby="featured-heading">
+      <h2 id="featured-heading">Featured Open-Source Product: A11yForge v1.1.0</h2>
+      <p>
+        MIT-licensed WCAG 2.2 AA &amp; EAA audit engine built on headless Chromium, <code>axe-core</code>, and custom Playwright geometry/keyboard probes with zero external LLM API calls. Listed in the Official MCP Registry (<code>io.github.Jhon-anti/a11yforge</code>) and <code>mcpservers.org</code>.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="stat">77 Clones</div>
+            <h3>33 Unique GitHub Cloners</h3>
+            <p>Driven organically in under 24 hours after directory approval on <code>mcpservers.org</code>, now syndicated via the Official MCP Registry &amp; GitHub Action <code>v1.1.0</code>.</p>
+          </div>
+          <a href="https://mcpservers.org/servers/jhon-anti/a11yforge" class="inline-link">View mcpservers.org Listing</a>
+        </article>
+        <article class="card">
+          <div>
+            <div class="stat">103 Sites</div>
+            <h3>2026 Production Accessibility Benchmark</h3>
+            <p>Anonymized audit of 103 live digital agency, e-commerce, Ontario AODA &amp; SaaS websites: 90.3% failed WCAG 2.2 SC 2.5.8 touch targets, and 14/14 sites using 3rd-party JS overlays still failed.</p>
+          </div>
+          <a href="https://jhon-anti.github.io/a11yforge/benchmark-2026.html" class="inline-link">Read Full 103-Site Benchmark</a>
+        </article>
+        <article class="card">
+          <div>
+            <div class="stat">100 / 100</div>
+            <h3>Interactive Scanner &amp; CI Gate</h3>
+            <p>Browser HTML scanner, hue-preserving HSL contrast solver, stdio MCP server (4 tools + 2 prompts), and composite GitHub Action with <code>--fail-under</code> score gating.</p>
+          </div>
+          <a href="https://jhon-anti.github.io/a11yforge/" class="inline-link">Launch A11yForge Workbench</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="demos" aria-labelledby="demos-heading">
+      <h2 id="demos-heading">Live Proof-of-Work Demos (100/100 Self-Audited)</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <h3>Playwright Cookie Consent &amp; Dark-Pattern Auditor</h3>
+            <p>Automated Playwright incognito inspection of pre-consent trackers, CMP banners, Reject All symmetry, contrast gaps, and WCAG 2.2 target size.</p>
+          </div>
+          <a href="https://jhon-anti.github.io/a11yforge/demos/cookie-consent-auditor-sample.html" class="btn btn-secondary">Inspect Cookie Auditor Sample</a>
+        </article>
+        <article class="card">
+          <div>
+            <h3>WCAG 2.2 AA Student LMS Portal (Pure HTML5/CSS/JS)</h3>
+            <p>Zero-framework accessible learning portal shell with skip link, WAI-ARIA keyboard accordion, <code>aria-live</code> quiz feedback, and high-contrast toggle.</p>
+          </div>
+          <a href="https://jhon-anti.github.io/a11yforge/demos/wcag-lms-portal-demo.html" class="btn btn-secondary">Inspect Student LMS Demo</a>
+        </article>
+        <article class="card">
+          <div>
+            <h3>VPAT 2.5 Enterprise Web App Conformance Sample</h3>
+            <p>Procurement-ready VPAT 2.5 report covering WCAG 2.2 AA, Revised Section 508, EN 301 549, and Ontario AODA paired with deterministic code diffs.</p>
+          </div>
+          <a href="https://jhon-anti.github.io/a11yforge/demos/vpat-25-webapp-sample.html" class="btn btn-secondary">Inspect VPAT 2.5 Sample</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-heading">
+      <h2 id="pricing-heading">Turnkey Packs &amp; Custom Engineering Services</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="price">$49 one-time</div>
+            <h3>A11yForge Pro Studio (Lifetime)</h3>
+            <p>Unlimited local white-label HTML/PDF audits, CLI (<code>a11yforge</code>), and AI IDE MCP server with zero recurring fees.</p>
+          </div>
+          <a href="https://jhon-anti.github.io/a11yforge/#order-builder" class="btn btn-secondary">Order Pro Studio ($49)</a>
+        </article>
+        <article class="card">
+          <div>
+            <div class="price">$99 flat</div>
+            <h3>Done-For-You Site Fix Pack + VPAT 2.5</h3>
+            <p>Complete unredacted compliance audit, exact Before/After HTML &amp; CSS patches, and Directive (EU) 2019/882 or AODA Accessibility Statement delivered within 2 hours.</p>
+          </div>
+          <a href="https://jhon-anti.github.io/a11yforge/#order-builder" class="btn btn-primary">Order Site Fix Pack ($99)</a>
+        </article>
+        <article class="card">
+          <div>
+            <div class="price">$129 / $400&ndash;$4,000+</div>
+            <h3>Agency 10-Seat Pack &amp; Custom QA / Accessibility</h3>
+            <p>10-seat agency white-label license ($129) or custom Playwright E2E/CI automation, accessible UI builds, and full manual+automated VPAT 2.5 audits.</p>
+          </div>
+          <a href="mailto:silvajhonpro1997@gmail.com?subject=Custom%20Accessibility%20%2F%20Playwright%20Inquiry" class="btn btn-secondary">Email Scope to Jhon</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Jhon</strong> &middot; Bolivia (UTC-4) &middot; Email: <a class="inline-link" href="mailto:silvajhonpro1997@gmail.com">silvajhonpro1997@gmail.com</a> &middot; Accepted Payment Rails: Upwork Direct Contract, Payoneer B2B, USDC/USDT (Polygon/TRC-20/Base), Card/Invoice &middot; <a class="inline-link" href="https://jhon-anti.github.io/.well-known/ard.json">ARD Manifest</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

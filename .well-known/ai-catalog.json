@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "provider": {
+    "name": "Jhon",
+    "contact_email": "silvajhonpro1997@gmail.com",
+    "homepage": "https://jhon-anti.github.io/",
+    "timezone": "America/La_Paz (UTC-4)"
+  },
+  "ard_manifest": "https://jhon-anti.github.io/.well-known/ard.json",
+  "mcp_registry_id": "io.github.Jhon-anti/a11yforge",
+  "repository": "https://github.com/Jhon-anti/a11yforge",
+  "products": [
+    {
+      "name": "A11yForge",
+      "version": "1.1.0",
+      "homepage": "https://jhon-anti.github.io/a11yforge/",
+      "benchmark": "https://jhon-anti.github.io/a11yforge/benchmark-2026.html",
+      "order_builder": "https://jhon-anti.github.io/a11yforge/#order-builder",
+      "demos": [
+        "https://jhon-anti.github.io/a11yforge/demos/cookie-consent-auditor-sample.html",
+        "https://jhon-anti.github.io/a11yforge/demos/wcag-lms-portal-demo.html",
+        "https://jhon-anti.github.io/a11yforge/demos/vpat-25-webapp-sample.html"
+      ]
+    }
+  ]
+}

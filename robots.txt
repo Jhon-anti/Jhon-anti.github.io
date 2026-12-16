@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Agentmap: https://jhon-anti.github.io/.well-known/ard.json
